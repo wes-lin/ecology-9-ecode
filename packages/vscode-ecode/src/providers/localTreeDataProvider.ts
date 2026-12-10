@@ -112,11 +112,11 @@ export class LocalTreeDataProvider extends BaseEcodeTreeDataProvider {
     try {
       await this._ensureLoaded();
       if (!element) {
-        if (this._roots.length > 0) return this._roots;
+        if (this._roots.length > 0) return this._sortTreeItems(this._roots);
         const label = this._store.treeExists ? '(empty)' : '(Run Download in the Local view to initialize)';
         return [new EcodeNode({ label, type: 'info' })];
       }
-      return element.children || [];
+      return this._sortTreeItems(element.children || []);
     } catch (error) {
       return element ? [] : [new EcodeNode({ label: `Error: ${getErrorMessage(error)}`, type: 'info' })];
     }

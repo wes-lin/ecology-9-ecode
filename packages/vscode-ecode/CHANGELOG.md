@@ -4,6 +4,13 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本管理遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## 0.1.7 - 2026-12-10
+
+### 变更
+
+- 统一 Local 和 Remote 文件树的显示顺序：每层文件夹优先，同类按名称自然排序，数字按数值顺序排列。
+- 名称排序跟随 VS Code 界面语言，未关联的本地文件和文件夹也参与统一排序；保存的树顺序和构建加载顺序保持不变。
+
 ## 0.1.6 - 2026-09-28
 
 ### 新增
