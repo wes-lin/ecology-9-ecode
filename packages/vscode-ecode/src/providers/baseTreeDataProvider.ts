@@ -3,6 +3,9 @@ import { getEcodeAppId, type EcodeTreeItem } from 'ecode-sdk';
 import { normalizeTreePath } from '../utils/pathUtils';
 import { EcodeNode } from './ecodeNode';
 
+const treeNameCollator = new Intl.Collator(vscode.env.language, { numeric: true, sensitivity: 'base' });
+const treeNameTieBreaker = new Intl.Collator(vscode.env.language, { sensitivity: 'variant' });
+
 export type EcodeTreeItemPresentation = {
   resourceUri?: vscode.Uri;
   tooltip?: string;
@@ -61,7 +64,20 @@ export abstract class BaseEcodeTreeDataProvider implements vscode.TreeDataProvid
   }
 
   protected _mapTreeItems(items: EcodeTreeItem[], parentPath = '', parent?: EcodeNode): EcodeNode[] {
-    return items.map((item) => this._mapTreeItem(item, parentPath, parent));
+    return this._sortTreeItems(items.map((item) => this._mapTreeItem(item, parentPath, parent)));
+  }
+
+  protected _sortTreeItems(items: EcodeNode[]): EcodeNode[] {
+    return [...items].sort((left, right) => {
+      if (left.type !== right.type) {
+        if (left.type === 'folder') return -1;
+        if (right.type === 'folder') return 1;
+      }
+      return (
+        treeNameCollator.compare(left.label, right.label) ||
+        treeNameTieBreaker.compare(left.label, right.label)
+      );
+    });
   }
 
   protected _mapTreeItem(item: EcodeTreeItem, parentPath = '', parent?: EcodeNode): EcodeNode {
