@@ -2,6 +2,11 @@
   "name": "ecode-dev-runtime",
   "version": "0.1.0",
   "description": "Reusable local build, watch, and proxy runtime for Ecology 9 eCode projects",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wes-lin/ecology-9-ecode.git",
+    "directory": "packages/ecode-dev-runtime"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
