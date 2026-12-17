@@ -105,6 +105,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build SDK dependency
+        run: pnpm --filter ecode-sdk build
+
       - name: Test development runtime
         run: pnpm --filter ecode-dev-runtime test
 
