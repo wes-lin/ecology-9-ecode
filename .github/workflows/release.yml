@@ -113,7 +113,10 @@ jobs:
 
       - name: Publish development runtime
         working-directory: packages/ecode-dev-runtime
-        run: pnpm publish --access public --provenance --no-git-checks
+        run: |
+          package_dir="$(mktemp -d)"
+          pnpm pack --pack-destination "$package_dir"
+          npm publish "$package_dir"/ecode-dev-runtime-*.tgz --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
 
