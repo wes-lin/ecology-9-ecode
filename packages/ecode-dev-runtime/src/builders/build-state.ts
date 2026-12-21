@@ -132,7 +132,7 @@ export class EcodeBuildStateStore {
       const relativePath = toPosixPath(path.relative(this.projectRoot, filePath));
       const previous = state.sources[normalizePathKey(relativePath)];
       const signature = await this.readSignature(filePath);
-      if (previous?.signature === signature && previous.path === relativePath) continue;
+      if (previous?.signature === signature && previous?.path === relativePath) continue;
       if (!previous && signature === undefined) continue;
       changedFiles.push(filePath);
       if (signature !== undefined) snapshot[normalizePathKey(relativePath)] = { path: relativePath, signature };

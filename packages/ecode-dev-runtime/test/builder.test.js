@@ -54,6 +54,26 @@ function createProject() {
 }
 
 describe('EcodeProjectBuilder', () => {
+  it('rebuilds a saved edit when a transient file in the same batch is already gone', async () => {
+    const project = createProject();
+    try {
+      const builder = new EcodeProjectBuilder({ projectRoot: project.root });
+      await builder.build();
+      const transient = path.join(project.root, 'src', project.appPath, 'transient.js');
+      const edited = write(project.root, `src/${project.appPath}/provider.js`, 'window.savedEdit = true;');
+
+      const result = await builder.rebuildFiles([transient, edited]);
+
+      assert.deepEqual(result.builtAppIds, [project.appId]);
+      assert.match(
+        fs.readFileSync(path.join(project.root, 'dist/release', project.appId, 'index.js'), 'utf8'),
+        /savedEdit/
+      );
+    } finally {
+      fs.rmSync(project.root, { recursive: true, force: true });
+    }
+  });
+
   it('does not rebuild for identical metadata rewritten by tree synchronization', async () => {
     const project = createProject();
     try {
