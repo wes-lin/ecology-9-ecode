@@ -1,6 +1,6 @@
 {
   "name": "ecode-dev-runtime",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reusable local build, watch, and proxy runtime for Ecology 9 eCode projects",
   "repository": {
     "type": "git",
